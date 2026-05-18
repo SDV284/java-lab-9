@@ -15,15 +15,17 @@ public class Main {
         boolean exit = false;
         while (!exit) {
             System.out.println("\n=== МЕНЮ ===");
-            System.out.println("1. Пошук | 2. Додати | 3. Весь склад | 4. Відсортований список | 5. Вихід");
+            System.out.println("1. Пошук | 2. Додати | 3. Змінити | 4. Видалити | 5. Весь склад | 6. Відсортований список | 7. Вихід");
             String choice = scanner.nextLine();
 
             switch (choice) {
                 case "1" -> searchMenu();
                 case "2" -> createDeviceMenu();
-                case "3" -> showInventory(myStore.getInventory());
-                case "4" -> sortingSubMenu();
-                case "5" -> {
+                case "3" -> updateMenu();
+                case "4" -> deleteMenu();
+                case "5" -> showInventory(myStore.getInventory());
+                case "6" -> sortingSubMenu();
+                case "7" -> {
                     FileService.saveToFile(myStore.getInventory());
                     exit = true;
                 }
