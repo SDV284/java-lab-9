@@ -26,5 +26,10 @@
             <version>2.10.1</version>
             <scope>main</scope>
         </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>26</version>
+        </dependency>
     </dependencies>
 </project>
