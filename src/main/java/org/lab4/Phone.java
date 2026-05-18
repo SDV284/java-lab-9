@@ -1,14 +1,17 @@
 package org.lab4;
 
 import java.util.Objects;
+import java.util.UUID;
 
-public abstract class Phone implements Comparable<Phone>  {
+public abstract class Phone implements Comparable<Phone>, Identifiable  {
+    private UUID uuid;
     protected String type; // Поле для ідентифікації класу в JSON
     private String brand;
     private String model;
     private double price;
 
     public Phone(String brand, String model, double price) {
+        this.uuid = UUID.randomUUID(); // Автоматична генерація
         setBrand(brand);
         setModel(model);
         setPrice(price);
@@ -50,7 +53,8 @@ public abstract class Phone implements Comparable<Phone>  {
 
     @Override
     public String toString() {
-        return String.format("Телефон [Бренд: %s, Модель: %s, Ціна: %.2f]", brand, model, price);
+        return String.format("[%s] %s %s (%.2f грн)",
+                uuid.toString().substring(0, 8), brand, model, price); // Короткий UUID для виводу
     }
 
     @Override
@@ -67,4 +71,7 @@ public abstract class Phone implements Comparable<Phone>  {
     public int hashCode() {
         return Objects.hash(brand, model, price);
     }
+
+    @Override
+    public UUID getUuid() { return uuid; }
 }
