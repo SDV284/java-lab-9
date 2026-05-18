@@ -70,4 +70,29 @@ public class Store {
         }
         return null;
     }
+
+    public boolean delete(Phone existingObject) {
+        for (int i = 0; i < inventory.size(); i++) {
+            if (inventory.get(i).getPhone().equals(existingObject)) {
+                inventory.remove(i);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean update(Phone existingObject, Phone newObject) {
+        for (StoreItem item : inventory) {
+            if (item.getPhone().getUuid().equals(existingObject.getUuid())) {
+                try {
+                    int index = inventory.indexOf(item);
+                    inventory.get(index).setPhone(newObject);
+                    return true;
+                } catch (Exception e) {
+                    return false;
+                }
+            }
+        }
+        return false;
+    }
 }
