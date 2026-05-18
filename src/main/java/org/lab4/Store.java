@@ -3,6 +3,7 @@ package org.lab4;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.UUID;
 
 public class Store {
     private ArrayList<StoreItem> inventory;
@@ -54,5 +55,19 @@ public class Store {
             }
         }
         return results;
+    }
+
+    public StoreItem findByUuid(String uuidStr) {
+        try {
+            UUID searchId = UUID.fromString(uuidStr);
+            for (StoreItem item : inventory) {
+                if (item.getPhone().getUuid().equals(searchId)) {
+                    return item;
+                }
+            }
+        } catch (IllegalArgumentException e) {
+            System.out.println("Помилка: некоректний формат UUID.");
+        }
+        return null;
     }
 }
