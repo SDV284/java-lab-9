@@ -75,27 +75,27 @@ public class Main {
                 myStore.addNewPhone(phone, q);
                 System.out.println("Товар успішно додано/оновлено на складі.");
             }
+        } catch (InvalidPhoneDataException e) {
+            System.out.println("ПОМИЛКА ДАНИХ: " + e.getMessage() + "\nСтворення скасовано. Спробуйте ще раз.");
         } catch (Exception e) {
-            System.out.println("Помилка: Некоректний формат даних. Спробуйте ще раз.");
+            System.out.println("Невідома помилка вводу.");
         }
     }
 
     private static void deleteMenu() {
-        System.out.print("Введіть UUID об'єкта для видалення: ");
-        String uuidStr = scanner.nextLine();
-        StoreItem item = myStore.findByUuid(uuidStr);
+        System.out.print("Введіть UUID для видалення: ");
+        String id = scanner.nextLine();
+        StoreItem item = myStore.findByUuid(id);
 
         if (item != null) {
-            System.out.print("Ви впевнені, що хочете видалити " + item.getPhone().getModel() + "? (y/n): ");
-            if (scanner.nextLine().equalsIgnoreCase("y")) {
-                if (myStore.delete(item.getPhone())) {
-                    System.out.println("Об'єкт успішно видалено.");
-                }
-            } else {
-                System.out.println("Видалення скасовано.");
+            try {
+                myStore.delete(item.getPhone());
+                System.out.println("Успішно видалено!");
+            } catch (PhoneNotFoundException e) {
+                System.out.println("ХАЛЕПА: " + e.getMessage());
             }
         } else {
-            System.out.println("Помилка: Об'єкт не знайдено.");
+            System.out.println("UUID не знайдено.");
         }
     }
 
