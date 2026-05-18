@@ -78,6 +78,25 @@ public class Main {
         }
     }
 
+    private static void deleteMenu() {
+        System.out.print("Введіть UUID об'єкта для видалення: ");
+        String uuidStr = scanner.nextLine();
+        StoreItem item = myStore.findByUuid(uuidStr);
+
+        if (item != null) {
+            System.out.print("Ви впевнені, що хочете видалити " + item.getPhone().getModel() + "? (y/n): ");
+            if (scanner.nextLine().equalsIgnoreCase("y")) {
+                if (myStore.delete(item.getPhone())) {
+                    System.out.println("Об'єкт успішно видалено.");
+                }
+            } else {
+                System.out.println("Видалення скасовано.");
+            }
+        } else {
+            System.out.println("Помилка: Об'єкт не знайдено.");
+        }
+    }
+
     private static void showInventory(ArrayList<StoreItem> items) {
         if (items.isEmpty()) {
             System.out.println("Список об'єктів порожній.");
