@@ -15,12 +15,12 @@ public class SmartPhone extends Phone {
     }
 
     public void setScreenSize(double screenSize) {
-        if (screenSize <= 0) throw new IllegalArgumentException("Розмір екрану має бути додатним");
+        if (screenSize <= 0) throw new InvalidPhoneDataException("Розмір екрану має бути додатним");
         this.screenSize = screenSize;
     }
 
     public void setOs(String os) {
-        if (os == null || os.trim().isEmpty()) throw new IllegalArgumentException("ОС не може бути порожньою");
+        if (os == null || os.trim().isEmpty()) throw new InvalidPhoneDataException("ОС не може бути порожньою");
         this.os = os;
     }
 

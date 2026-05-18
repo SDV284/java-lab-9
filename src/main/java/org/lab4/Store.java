@@ -71,28 +71,24 @@ public class Store {
         return null;
     }
 
-    public boolean delete(Phone existingObject) {
-        for (int i = 0; i < inventory.size(); i++) {
-            if (inventory.get(i).getPhone().equals(existingObject)) {
-                inventory.remove(i);
-                return true;
-            }
+    public void delete(Phone targetPhone) {
+        boolean removed = inventory.removeIf(item -> item.getPhone().equals(targetPhone));
+        if (!removed) {
+            throw new PhoneNotFoundException("Помилка видалення: об'єкт із вказаними даними не знайдено на складі.");
         }
-        return false;
     }
 
-    public boolean update(Phone existingObject, Phone newObject) {
+    public void update(Phone existingObject, Phone newObject) {
+        boolean updated = false;
         for (StoreItem item : inventory) {
             if (item.getPhone().getUuid().equals(existingObject.getUuid())) {
-                try {
-                    int index = inventory.indexOf(item);
-                    inventory.get(index).setPhone(newObject);
-                    return true;
-                } catch (Exception e) {
-                    return false;
-                }
+                item.setPhone(newObject);
+                updated = true;
+                break;
             }
         }
-        return false;
+        if (!updated) {
+            throw new PhoneNotFoundException("Помилка оновлення: об'єкт із UUID " + existingObject.getUuid() + " не існує.");
+        }
     }
 }

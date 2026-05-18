@@ -10,7 +10,7 @@ public class RuggedPhone extends Phone {
     }
 
     public void setIpRating(int ipRating) {
-        if (ipRating < 0) throw new IllegalArgumentException("Рейтинг IP не може бути від'ємним");
+        if (ipRating < 0) throw new InvalidPhoneDataException("Рейтинг IP не може бути від'ємним");
         this.ipRating = ipRating;
     }
 

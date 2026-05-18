@@ -10,7 +10,7 @@ public class FoldableSmartPhone extends SmartPhone {
     }
 
     public void setFoldingCycles(int foldingCycles) {
-        if (foldingCycles < 0) throw new IllegalArgumentException("Кількість циклів не може бути від'ємною");
+        if (foldingCycles < 0) throw new InvalidPhoneDataException("Кількість циклів не може бути від'ємною");
         this.foldingCycles = foldingCycles;
     }
 

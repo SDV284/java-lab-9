@@ -32,21 +32,21 @@ public abstract class Phone implements Comparable<Phone>, Identifiable  {
     // СЕТЕРИ З ВАЛІДАЦІЄЮ (з ПР №5)
     public void setBrand(String brand) {
         if (brand == null || brand.trim().isEmpty()) {
-            throw new IllegalArgumentException("Бренд не може бути порожнім");
+            throw new InvalidPhoneDataException("Бренд не може бути порожнім");
         }
         this.brand = brand;
     }
 
     public void setModel(String model) {
         if (model == null || model.trim().isEmpty()) {
-            throw new IllegalArgumentException("Модель не може бути порожньою");
+            throw new InvalidPhoneDataException("Модель не може бути порожньою");
         }
         this.model = model;
     }
 
     public void setPrice(double price) {
         if (price <= 0) {
-            throw new IllegalArgumentException("Ціна має бути додатною");
+            throw new InvalidPhoneDataException("Ціна має бути додатною");
         }
         this.price = price;
     }
