@@ -97,6 +97,42 @@ public class Main {
         }
     }
 
+    private static void updateMenu() {
+        System.out.print("Введіть UUID об'єкта для модифікації: ");
+        String uuidStr = scanner.nextLine();
+        StoreItem item = myStore.findByUuid(uuidStr);
+
+        if (item == null) {
+            System.out.println("Об'єкт не знайдено.");
+            return;
+        }
+
+        Phone oldPhone = item.getPhone();
+
+        System.out.println("Що змінити? 1.Бренд 2.Модель 3.Ціна");
+        String attr = scanner.nextLine();
+
+        try {
+            switch (attr) {
+                case "1" -> {
+                    System.out.print("Новий бренд: ");
+                    oldPhone.setBrand(scanner.nextLine());
+                }
+                case "2" -> {
+                    System.out.print("Нова модель: ");
+                    oldPhone.setModel(scanner.nextLine());
+                }
+                case "3" -> {
+                    System.out.print("Нова ціна: ");
+                    oldPhone.setPrice(Double.parseDouble(scanner.nextLine()));
+                }
+            }
+            System.out.println("Дані успішно оновлено через сетери об'єкта.");
+        } catch (Exception e) {
+            System.out.println("Помилка при оновленні: " + e.getMessage());
+        }
+    }
+
     private static void showInventory(ArrayList<StoreItem> items) {
         if (items.isEmpty()) {
             System.out.println("Список об'єктів порожній.");
